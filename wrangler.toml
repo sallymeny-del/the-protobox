@@ -1,0 +1,28 @@
+# The Protobox — Cloudflare Wrangler configuration
+# For uploading (deploying) the website files to theblackberry.org.
+#
+# How to use:
+#   1. Put the built website files in a folder named "dist" next to this file
+#      (the page files go in dist/, this wrangler.toml stays in the root).
+#   2. Install Wrangler and sign in:  npm install --save-dev wrangler
+#                                     npx wrangler login
+#   3. Deploy:                        npx wrangler deploy
+# Cloudflare creates the DNS records and HTTPS certificate for the
+# custom domains below automatically on deploy.
+
+name = "the-protobox"
+compatibility_date = "2026-11-01"
+
+# Serve only on the custom domain, not on a workers.dev address.
+workers_dev = false
+
+# The built website files Wrangler uploads.
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
+
+# Custom domains: the site goes live at theblackberry.org.
+routes = [
+  { pattern = "theblackberry.org", custom_domain = true },
+  { pattern = "www.theblackberry.org", custom_domain = true }
+]
