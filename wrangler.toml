@@ -16,13 +16,15 @@ compatibility_date = "2026-11-01"
 # Serve only on the custom domain, not on a workers.dev address.
 workers_dev = false
 
-# The built website files Wrangler uploads.
-[assets]
-directory = "./dist"
-not_found_handling = "single-page-application"
-
 # Custom domains: the site goes live at theblackberry.org.
+# (This must stay above the [assets] section — anything after a
+# [section] header in TOML belongs to that section.)
 routes = [
   { pattern = "theblackberry.org", custom_domain = true },
   { pattern = "www.theblackberry.org", custom_domain = true }
 ]
+
+# The built website files Wrangler uploads.
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
