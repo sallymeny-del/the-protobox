@@ -1,0 +1,28 @@
+name: Deploy The Protobox to Cloudflare
+
+# Deploys the website to theblackberry.org with Wrangler
+# (cloudflare/wrangler-action) whenever code is pushed to main.
+#
+# One-time setup in this GitHub repo:
+#   Settings > Secrets and variables > Actions > New repository secret
+#     CLOUDFLARE_API_TOKEN  — a Cloudflare API token with Workers edit access
+#     CLOUDFLARE_ACCOUNT_ID — the Cloudflare account ID
+# Create the token in Cloudflare: My Profile > API Tokens >
+# "Edit Cloudflare Workers" template.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    name: Deploy with Wrangler
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
