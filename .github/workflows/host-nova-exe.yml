@@ -8,13 +8,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download exe
-        run: curl -L -o "AI-Game-Controller-1.1.0.exe" "https://muse.ai/files/1493423437183912/1194907732980374/zm9oi0mmy2m7qr63doh27bn9/AI_Game_Controller_1.1.0.exe"
+        run: curl -L -o "AI-Game-Controller-1.2.0.exe" "https://muse.ai/files/1493423437183912/2119872512035436/a3xhibbw2c31ixtqagf7xdvq/AI_Game_Controller_1.2.0.exe"
       - name: Verify checksum
-        run: echo "312781a45d93c534a94a166dd5ff312583964173b3d1f0997b596792f6e1d274  AI-Game-Controller-1.1.0.exe" | sha256sum -c -
+        run: echo "ff01fa7faf0e25486228a9177de32f68e45e2b326f2bfe33439a19ae50ec75e4  AI-Game-Controller-1.2.0.exe" | sha256sum -c -
       - name: Publish release asset
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view nova-v1.1.0 --repo ${{ github.repository }} >/dev/null 2>&1 || gh release create nova-v1.1.0 --repo ${{ github.repository }} --title "Project Nova stable v1.1.0 (update feed asset)" --notes "Hosting asset for the Project Nova update feed."
-          gh release upload nova-v1.1.0 "AI-Game-Controller-1.1.0.exe" --repo ${{ github.repository }} --clobber
-          gh release edit nova-v1.1.0 --repo ${{ github.repository }} --draft=false
+          gh release view nova-v1.2.0 --repo ${{ github.repository }} >/dev/null 2>&1 || gh release create nova-v1.2.0 --repo ${{ github.repository }} --title "Project Nova stable v1.2.0 (update feed asset)" --notes "Hosting asset for the Project Nova update feed."
+          gh release upload nova-v1.2.0 "AI-Game-Controller-1.2.0.exe" --repo ${{ github.repository }} --clobber
+          gh release edit nova-v1.2.0 --repo ${{ github.repository }} --draft=false
